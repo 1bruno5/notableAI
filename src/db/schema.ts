@@ -2,6 +2,7 @@ import { pgTable, serial, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
 export const conversations = pgTable("conversations", {
   id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull(),
   title: text("title").notNull().default("New chat"),
   model: text("model").notNull(),
   systemPrompt: text("system_prompt").notNull().default(""),
@@ -13,7 +14,7 @@ export const messages = pgTable("messages", {
   conversationId: uuid("conversation_id")
     .notNull()
     .references(() => conversations.id, { onDelete: "cascade" }),
-  role: text("role").notNull(), // "user" | "assistant"
+  role: text("role").notNull(),
   content: text("content").notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
